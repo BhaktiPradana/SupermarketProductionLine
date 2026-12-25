@@ -1,0 +1,82 @@
+<style>
+    .modal-content-3d {
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header-simulation {
+        background-color: #27ae60;
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border-bottom: none;
+    }
+
+    .btn-simulation-3d {
+        background-color: #2ecc71;
+        border: none;
+        color: white !important;
+        font-weight: bold;
+        transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+        box-shadow: 0 4px #27ae60;
+    }
+
+        .btn-simulation-3d:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px #27ae60;
+        }
+
+    .simulation-input-card {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+</style>
+
+<div class="modal fade" id="simulationModal" tabindex="-1" aria-labelledby="simulationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content modal-content-3d">
+
+            <div class="modal-header modal-header-simulation">
+                <h5 class="modal-title fw-bold" id="simulationModalLabel">
+                    <i class="fas fa-chart-line me-2"></i> Project Build Simulation & Availability Check
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-4">
+
+                <div class="card p-4 mb-4 simulation-input-card">
+                    <h5 class="card-title text-success fw-bold"><i class="fas fa-sliders-h me-2"></i> Simulation Parameters</h5>
+                    <hr class="mt-2 mb-3">
+                    <form id="simulationForm">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label for="simulationProjectModel" class="form-label fw-bold"><i class="fas fa-drafting-compass me-1"></i> Project Model:</label>
+                                <select id="simulationProjectModel" name="ProjectModel" class="form-control form-select-lg" required style="width: 100%;"></select>
+                                <small class="form-text text-muted">Select the Bill of Materials (BOM) model.</small>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="simulationBuildQty" class="form-label fw-bold"><i class="fas fa-boxes me-1"></i> Build Quantity (Units):</label>
+                                <input type="number" id="simulationBuildQty" name="BuildQuantity" class="form-control form-control-lg" value="1" min="1" required>
+                                <small class="form-text text-muted">Total units to build.</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-4">
+                            <button type="submit" class="btn btn-simulation-3d btn-lg" id="executeSimulationBtn">
+                                <i class="fas fa-calculator me-1"></i> Run Simulation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <h5 class="fw-bold text-secondary mb-3"><i class="fas fa-chart-bar me-2"></i> Simulation Results:</h5>
+                <div id="simulationResults" class="mt-4 p-3 bg-white shadow-sm rounded">
+                    <div class="alert alert-info border-0 p-4 text-center">
+                        <i class="fas fa-arrow-alt-circle-up me-1"></i> Enter parameters and click 'Run Simulation' to view stock readiness.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

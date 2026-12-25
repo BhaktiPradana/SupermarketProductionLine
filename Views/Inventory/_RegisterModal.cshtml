@@ -1,0 +1,113 @@
+<style>
+    .modal-content-3d {
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header-register-new {
+        background-color: #9b59b6;
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border-bottom: none;
+    }
+
+    .btn-register-new-3d {
+        background-color: #3498db;
+        border: none;
+        color: white !important;
+        font-weight: bold;
+        transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+        box-shadow: 0 4px #2980b9;
+    }
+
+        .btn-register-new-3d:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-register-new-3d:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px #2980b9;
+        }
+
+    .input-icon-wrapper {
+        position: relative;
+    }
+
+        .input-icon-wrapper .form-control {
+            padding-left: 40px;
+        }
+
+        .input-icon-wrapper .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            color: #95a5a6;
+        }
+</style>
+
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content modal-content-3d">
+            <form id="registerForm">
+                <div class="modal-header modal-header-register-new">
+                    <h5 class="modal-title fw-bold" id="registerModalLabel">
+                        <i class="fas fa-user-plus me-2"></i> New System User Registration
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <p class="text-muted text-center mb-4">
+                        Please fill in your employee and security details to create an account.
+                    </p>
+
+                    <h6 class="text-secondary fw-bold mb-3"><i class="fas fa-id-card-alt me-1"></i> Employee Details</h6>
+
+                    <div class="form-group mb-3">
+                        <label for="regBadge" class="form-label fw-bold"><i class="fas fa-id-badge me-2"></i> Employee Badge Number</label>
+                        <div class="input-icon-wrapper">
+                            <i class="input-icon fas fa-user"></i>
+                            <input type="text" class="form-control" id="regBadge" name="EmployeeBadgeNumber" required placeholder="Unique Badge ID">
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="regFullName" class="form-label fw-bold"><i class="fas fa-user-circle me-2"></i> Full Name</label>
+                        <div class="input-icon-wrapper">
+                            <i class="input-icon fas fa-signature"></i>
+                            <input type="text" class="form-control" id="regFullName" name="FullName" required placeholder="Your full legal name">
+                        </div>
+                    </div>
+
+                    <h6 class="text-secondary fw-bold mb-3"><i class="fas fa-shield-alt me-1"></i> Security Details</h6>
+
+                    <div class="form-group mb-3">
+                        <label for="regPassword" class="form-label fw-bold"><i class="fas fa-lock me-2"></i> Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="input-icon fas fa-key"></i>
+                            <input type="password" class="form-control" id="regPassword" name="Password" required placeholder="Choose a strong password">
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="regConfirmPassword" class="form-label fw-bold"><i class="fas fa-lock me-2"></i> Confirm Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="input-icon fas fa-check-circle"></i>
+                            <input type="password" class="form-control" id="regConfirmPassword" name="ConfirmPassword" required placeholder="Re-type your password">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                    <button type="submit" class="btn btn-register-new-3d" id="registerBtn">
+                        <i class="fas fa-save me-1"></i> Register Account
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

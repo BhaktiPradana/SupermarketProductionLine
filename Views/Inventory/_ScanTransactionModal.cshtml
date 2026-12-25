@@ -1,0 +1,137 @@
+<style>
+    .modal-content-3d {
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header-transaction {
+        background-color: #34495e;
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border-bottom: none;
+    }
+
+    .step-card {
+        border-radius: 10px;
+        transition: transform 0.2s;
+        border-left: 5px solid #3498db;
+    }
+
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+    .btn-save-transaction-3d {
+        background-color: #f39c12;
+        border: none;
+        color: white !important;
+        font-weight: bold;
+        transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+        box-shadow: 0 4px #e67e22;
+    }
+
+        .btn-save-transaction-3d:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px #e67e22;
+        }
+    #transactionIn:checked + label {
+        background-color: #2ecc71 !important;
+        color: white !important;
+        border-color: #2ecc71 !important;
+        font-weight: bold;
+    }
+
+    #transactionOut:checked + label {
+        background-color: #e74c3c !important;
+        color: white !important;
+        border-color: #e74c3c !important;
+        font-weight: bold;
+    }
+</style>
+
+<div class="modal fade" id="scanTransactionModal" tabindex="-1" aria-labelledby="scanTransactionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered" role="document">
+        <div class="modal-content modal-content-3d">
+
+            <div class="modal-header modal-header-transaction">
+                <h5 class="modal-title fw-bold" id="scanTransactionModalLabel">
+                    <i class="fas fa-exchange-alt me-2"></i> Component Transaction Hub (IN/OUT)
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                <form id="scanTransactionForm">
+                    <div class="card p-3 mb-4 bg-light step-card">
+                        <h6 class="text-primary fw-bold mb-3"><i class="fas fa-map-marked-alt me-2"></i> 1. Rack Location Scan</h6>
+                        <div class="form-group mb-3">
+                            <label for="rackBarcode" class="form-label fw-bold">Barcode Rack Number</label>
+                            <input type="text" class="form-control form-control-lg" id="rackBarcode" required placeholder="Scan or type Rack code here">
+                        </div>
+                        <div id="rackLocationDisplay" class="alert alert-success py-2 text-center shadow-sm" style="display:none;">
+                            Location: <strong><span id="scannedLine"></span>-<span id="scannedRackNumber"></span>-<span id="scannedSlotNumber"></span></strong>
+                        </div>
+                        <input type="hidden" id="finalRackID">
+                    </div>
+
+                    <div class="card p-3 mb-4 step-card" id="transactionTypeBlock" style="display:none;">
+                        <h6 class="text-primary fw-bold mb-3"><i class="fas fa-sync-alt me-2"></i> 2. Select Transaction Type</h6>
+                        <div class="btn-group w-100 shadow-sm" role="group">
+                            <input type="radio" class="btn-check" name="transactionType" id="transactionIn" value="IN" autocomplete="off" required>
+                            <label class="btn btn-outline-success p-3" for="transactionIn"><i class="fas fa-download me-1"></i> IN (Stock Inbound)</label>
+
+                            <input type="radio" class="btn-check" name="transactionType" id="transactionOut" value="OUT" autocomplete="off">
+                            <label class="btn btn-outline-danger p-3" for="transactionOut"><i class="fas fa-upload me-1"></i> OUT (Stock Outbound)</label>
+                        </div>
+
+                        <div id="projectModelBlock" class="form-group mt-3" style="display:none;">
+                            <label for="projectModelOut" class="form-label fw-bold text-danger"><i class="fas fa-box-open me-2"></i> Project Model (Required for OUT) <span class="text-danger">*</span></label>
+                            <select class="form-control form-select-lg" id="projectModelOut" style="width: 100%;" required></select>
+                            <input type="hidden" id="selectedProjectModelOut" value="">
+                        </div>
+                    </div>
+
+                    <div class="card p-3 mb-4 step-card" id="componentBlock" style="display:none;">
+                        <h6 class="text-primary fw-bold mb-3"><i class="fas fa-microchip me-2"></i> 3. Component Details</h6>
+
+                        <div class="form-group mb-3">
+                            <label for="componentNameScan" class="form-label fw-bold">Component Name <span class="text-danger">*</span></label>
+                            <select class="form-control form-select-lg" id="componentNameScan" style="width: 100%;"></select>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="componentMPNScan" class="form-label fw-bold">Manufacturer Part Number (MPN) <span class="text-danger">*</span></label>
+                            <select class="form-control form-select-lg" id="componentMPNScan" style="width: 100%;" disabled></select>
+                        </div>
+                    </div>
+
+                    <div class="card p-3 mb-4 step-card" id="qtyBlock" style="display:none;">
+                        <h6 class="text-primary fw-bold mb-3"><i class="fas fa-sort-numeric-up me-2"></i> 4. Quantity</h6>
+                        <div class="form-group mb-3">
+                            <label for="quantityScan" class="form-label fw-bold">Quantity (<span id="qtyLabel" class="fw-bold">IN/OUT</span>) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control form-control-lg" id="quantityScan" required min="1" placeholder="Enter quantity">
+                        </div>
+                        <div class="form-group mb-3" id="remarksBlock">
+                            <label for="remarksScan" class="form-label fw-bold">Remarks (Opsional)</label>
+                            <input type="text" class="form-control" id="remarksScan" maxlength="500" placeholder="e.g., Under DRN or ECN Number">
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="selectedComponentIDScan">
+                    <input type="hidden" id="selectedMPNIDScan">
+                    <input type="hidden" id="userIDScan" value="1">
+                </form>
+            </div>
+
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times"></i> Close
+                </button>
+                <button type="submit" class="btn btn-save-transaction-3d" id="saveTransactionBtn" form="scanTransactionForm" disabled>
+                    <i class="fas fa-check-circle me-1"></i> Save Transaction
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

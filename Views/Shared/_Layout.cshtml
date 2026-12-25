@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/InventoryProduction.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/select2/css/select2.min.css" />
+    <link rel="icon" type="image/x-icon" href="@Url.Content("~/favicon.ico")">
+
+    @await RenderSectionAsync("HeadContent", required: false)
+
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+
+                <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Inventory" asp-action="Index">
+                    <img src="~/images/OSI_logo.png" alt="OSI Logo" class="logo-img-dark-bg" style="height: 30px; margin-right: 10px;">
+                    <span class="text-white">InventoryProduction</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-area="" asp-controller="Inventory" asp-action="Index">Dashboard</a>
+                        </li>
+                    </ul>
+
+                    <div id="auth-status-buttons">
+                        <button type="button" class="btn btn-outline-light btn-sm me-2" id="loginButton" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            Login
+                        </button>
+                        <button type="button" class="btn btn-outline-info btn-sm me-2" id="registerButton" data-bs-toggle="modal" data-bs-target="#registerModal">
+                            Register
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm" id="logoutButton" style="display:none;">
+                            Logout (<span id="userFullName"></span>)
+                        </button>
+                    </div>
+
+                    <div id="logged-in-actions" class="d-flex align-items-center me-2" style="display: none;">
+                        <a asp-controller="Inventory" asp-action="Upload" class="btn btn-outline-warning btn-sm me-2">
+                            Import Project (Excel)
+                        </a>
+                        <button type="button" class="btn btn-primary btn-sm me-2" id="addRackButton" data-bs-toggle="modal" data-bs-target="#addRackModal">
+                            Tambah Lokasi Rack
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container text-center">
+            &copy; @DateTime.Now.Year - InventoryProduction - Developed by : Automotive Division Improvement Team
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+    $(document).ready(function () {
+        const currentUserId = localStorage.getItem('currentUserId');
+        const userFullName = localStorage.getItem('userFullName');
+
+        if (currentUserId) {
+            $('#loginButton').hide();
+            $('#registerButton').hide();
+            $('#logoutButton').show();
+            $('#userFullName').text(userFullName || 'User');
+            $('#addRackButton').show();
+            $('#logged-in-actions').show();
+        } else {
+            $('#loginButton').show();
+            $('#registerButton').show();
+            $('#logoutButton').hide();
+            $('#addRackButton').hide();
+            $('#logged-in-actions').hide();
+        }
+
+        $('#logoutButton').on('click', function() {
+            localStorage.removeItem('currentUserId');
+            localStorage.removeItem('userFullName');
+            localStorage.removeItem('currentUserIsAdmin');
+            window.location.reload();
+        });
+    });
+</script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

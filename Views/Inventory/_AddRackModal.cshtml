@@ -1,0 +1,95 @@
+<style>
+    .modal-content-3d {
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    .modal-header-premium-add {
+        background-color: #27ae60;
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border-bottom: none;
+    }
+    .btn-action-3d-success {
+        background-color: #2ecc71;
+        border: none;
+        font-weight: bold;
+        color: white !important;
+        transition: transform 0.1s, box-shadow 0.1s;
+        box-shadow: 0 4px #27ae60;
+    }
+
+        .btn-action-3d-success:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px #27ae60;
+        }
+    .input-icon-wrapper {
+        position: relative;
+    }
+
+        .input-icon-wrapper .form-control {
+            padding-left: 40px;
+        }
+
+        .input-icon-wrapper .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            color: #95a5a6;
+            z-index: 10;
+        }
+
+</style>
+
+<div class="modal fade" id="addRackModal" tabindex="-1" aria-labelledby="addRackModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content modal-content-3d">
+            <form id="addRackFormModal">
+
+                <div class="modal-header modal-header-premium-add">
+                    <h5 class="modal-title fw-bold" id="addRackModalLabel">
+                        <i class="fas fa-warehouse me-2"></i> Register New Rack Location
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label for="newRackLine" class="form-label d-flex align-items-center fw-bold"><i class="fas fa-sitemap me-2"></i> Line</label>
+                            <div class="input-icon-wrapper">
+                                <i class="input-icon fas fa-tag"></i>
+                                <input type="text" class="form-control" id="newRackLine" name="Line" placeholder="e.g., 1" required>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="newRackNumberInput" class="form-label d-flex align-items-center fw-bold"><i class="fas fa-sort-numeric-up me-2"></i> Rack Number</label>
+                            <div class="input-icon-wrapper">
+                                <i class="input-icon fas fa-hashtag"></i>
+                                <input type="text" class="form-control" id="newRackNumberInput" name="RackNumber" placeholder="e.g., 05" required>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="newRackSlotNumber" class="form-label d-flex align-items-center fw-bold"><i class="fas fa-layer-group me-2"></i> Layer/Slot</label>
+                            <div class="input-icon-wrapper">
+                                <i class="input-icon fas fa-map-marker-alt"></i>
+                                <input type="text" class="form-control" id="newRackSlotNumber" name="SlotNumber" placeholder="e.g., Lyr1_A_SL01" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-action-3d-success" id="saveNewRackBtnModal">
+                        <i class="fas fa-plus-circle"></i> Save New Location
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

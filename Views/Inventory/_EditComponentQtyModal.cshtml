@@ -1,0 +1,87 @@
+<style>
+    .modal-content-3d {
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header-warning-3d {
+        background-color: #f39c12;
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border-bottom: none;
+    }
+
+    .btn-warning-3d {
+        background-color: #f39c12;
+        border: none;
+        color: white !important;
+        font-weight: bold;
+        transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+        box-shadow: 0 4px #e67e22;
+    }
+
+        .btn-warning-3d:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-warning-3d:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px #e67e22;
+        }
+</style>
+
+<div class="modal fade" id="editComponentQtyModal" tabindex="-1" aria-labelledby="editComponentQtyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content modal-content-3d">
+            <form id="editComponentQtyForm">
+                <div class="modal-header modal-header-warning-3d">
+                    <h5 class="modal-title fw-bold" id="editComponentQtyModalLabel">
+                        <i class="fas fa-edit me-2"></i> Adjust Component Stock Quantity
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <input type="hidden" id="editComponentLocationID" name="ComponentLocationID">
+                    <input type="hidden" id="editUserID" name="UserID">
+
+                    <div class="card bg-light shadow-sm mb-4">
+                        <div class="card-body">
+                            <h6 class="card-title text-secondary"><i class="fas fa-tag me-1"></i> Target Component</h6>
+                            <hr class="my-2">
+                            <div class="d-flex justify-content-between">
+                                <p class="mb-0">
+                                    <strong><i class="fas fa-microchip me-1"></i> Component:</strong> <br>
+                                    <span id="editComponentNameDisplay" class="fw-bold text-dark fs-6">...</span>
+                                </p>
+                                <p class="mb-0 text-end">
+                                    <strong><i class="fas fa-map-pin me-1"></i> Location:</strong> <br>
+                                    <span id="editRackLocationDisplay" class="fw-bold text-primary fs-6">...</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info border-0 p-3 text-center fs-5 mb-4">
+                        Current Stock: <strong id="editCurrentQtyDisplay" class="text-dark">...</strong> Pcs.
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label for="newQuantity" class="form-label fw-bold"><i class="fas fa-box-open me-2"></i> New Quantity (Pcs)</label>
+                        <p class="form-text text-muted mb-1">Enter the total quantity currently stored at this location.</p>
+                        <input type="number" class="form-control form-control-lg" id="newQuantity" name="NewQuantity" min="0" required placeholder="0">
+                    </div>
+                </div>
+
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-warning-3d" id="saveEditQtyBtn">
+                        <i class="fas fa-save me-1"></i> Save Quantity Change
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

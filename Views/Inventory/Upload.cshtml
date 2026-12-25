@@ -1,0 +1,97 @@
+@{
+    ViewData["Title"] = "Import Project Data";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Import Project & Component (Excel)</h5>
+            <a href="~/templates/Template_Import_Project.xlsx" class="btn btn-outline-light btn-sm">
+                Download Template
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label for="excelFile" class="form-label fw-bold">Pilih File Excel (.xlsx)</label>
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="excelFile" accept=".xlsx, .xls">
+                        <button class="btn btn-primary" type="button" id="btnUpload" onclick="processExcel()">
+                            <i class="bi bi-upload"></i> Proses Data
+                        </button>
+                    </div>
+                    <small class="text-muted">Format: Project Model, Description, Component Name, MPN, etc.</small>
+                </div>
+            </div>
+
+            <div id="loadingStatus" style="display:none;" class="text-center my-3">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2">Sedang memproses data, harap tunggu...</p>
+            </div>
+
+            <div id="resultSection" style="display:none;">
+                <hr />
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6>Hasil Sinkronisasi Data:</h6>
+                    <button class="btn btn-success" onclick="location.href='@Url.Action("Index", "Inventory")'">
+                        Ke Dashboard
+                    </button>
+                </div>
+                <div class="alert alert-success" id="successMessage"></div>
+                <div id="errorMessageContainer" class="alert alert-danger" style="display:none;">
+                    <ul id="errorList" class="mb-0"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            const currentUserId = localStorage.getItem('currentUserId');
+            if (!currentUserId) {
+                alert("Anda harus login untuk mengakses fitur ini.");
+                window.location.href = '@Url.Action("Index", "Inventory")';
+            }
+        });
+
+                async function processExcel() {
+            const fileInput = document.getElementById('excelFile');
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            $('#loadingStatus').show();
+            $('#btnUpload').prop('disabled', true);
+
+            try {
+                const apiUrl = '@Url.Content("~/api/Component/upload-excel")';
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+                const contentType = response.headers.get("content-type");
+                if (!contentType || !contentType.includes("application/json")) {
+                    throw new TypeError("Server tidak merespon dengan JSON. Periksa routing!");
+                }
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert("Berhasil: " + result.message);
+                    window.location.href = '@Url.Action("Index", "Inventory")';
+                } else {
+                    alert("Gagal: " + result.message);
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Kesalahan Sistem: " + error.message);
+            } finally {
+                $('#loadingStatus').hide();
+                $('#btnUpload').prop('disabled', false);
+            }
+        }
+    </script>
+}

@@ -1,0 +1,120 @@
+<style>
+    .modal-content-3d {
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header-search {
+        background-color: #3498db;
+        color: white;
+        border-radius: 15px 15px 0 0;
+        border-bottom: none;
+    }
+
+    .search-panel {
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: box-shadow 0.3s;
+    }
+
+    .search-panel-rack {
+        background-color: #fcf8e3;
+        border: 2px solid #f39c12;
+        box-shadow: 0 5px 15px rgba(243, 156, 18, 0.2);
+    }
+
+    .search-panel-component {
+        background-color: #ecf0f1;
+        border: 2px solid #34495e;
+        box-shadow: 0 5px 15px rgba(52, 73, 94, 0.1);
+    }
+    .btn-search-rack-3d {
+        background-color: #f39c12;
+        border: none;
+        color: white !important;
+        font-weight: bold;
+        box-shadow: 0 3px #e67e22;
+        transition: transform 0.1s;
+    }
+
+        .btn-search-rack-3d:active {
+            transform: translateY(1px);
+            box-shadow: 0 1px #e67e22;
+        }
+</style>
+
+<div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+        <div class="modal-content modal-content-3d">
+
+            <div class="modal-header modal-header-search">
+                <h5 class="modal-title fw-bold" id="searchModalLabel">
+                    <i class="fas fa-search-location me-2"></i> Inventory Location & Item Search
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-4">
+
+                <div class="search-panel search-panel-rack">
+                    <h5 class="text-dark mb-3"><i class="fas fa-barcode me-2"></i> Priority 1: Search by Rack/Barcode</h5>
+                    <p class="text-muted">Directly scan or type the Rack location to see all contents in that slot.</p>
+                    <div class="form-group">
+                        <label for="scanRackLocationInput" class="fw-bold">Rack Barcode / Location Code</label>
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control" id="scanRackLocationInput" placeholder="Example: A-R01-S01 or full QR code content" aria-label="Scan Rack Location">
+                            <button class="btn btn-search-rack-3d" type="button" id="executeRackSearchBtn">
+                                <i class="fas fa-pallet me-1"></i> Search Rack
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="search-panel search-panel-component">
+                    <h5 class="text-dark mb-3"><i class="fas fa-microchip me-2"></i> Priority 2: Search by Component/Project</h5>
+                    <p class="text-muted">Find out where a component is located globally, or limit search to a specific project.</p>
+
+                    <div class="row g-3">
+                        <div class="col-md-6 form-group">
+                            <label for="searchProjectDropdown" class="fw-bold">Filter by Project Model (Optional)</label>
+                            <select class="form-control" id="searchProjectDropdown" style="width: 100%;"></select>
+                            <small class="form-text text-muted">Filter components belonging to this model.</small>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label for="searchTermInput" class="fw-bold">Component Name / MPN <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="searchTermInput" placeholder="Type Component Name or MPN...">
+                                <button class="btn btn-primary" type="button" id="executeSearchBtn">
+                                    <i class="fas fa-search me-1"></i> Global Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="p-3 bg-white shadow-sm rounded">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-clipboard-list me-2"></i> Search Results:
+                        <span class="badge bg-secondary" id="searchModeDisplay">Ready</span>
+                    </h5>
+                    <div id="searchResultsDisplay">
+                        <div class="alert alert-info border-0 p-4 text-center">
+                            <i class="fas fa-chevron-up me-1"></i> Please enter the search criteria above and click 'Search'.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
